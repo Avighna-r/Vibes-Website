@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Matcha & Sakura</title>
   <style>
+    /* --- COLORS & BASIC SETUP --- */
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
@@ -14,12 +19,41 @@
       overflow-x: hidden;
     }
 
+    /* --- SIMPLE NAV BAR --- */
+    nav {
+      background: #ffffff;
+      border-bottom: 3px solid #ffb7c5;
+      padding: 15px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #2f4f2f;
+      font-weight: bold;
+      margin: 0 8px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #ffb7c5;
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* --- FALLING SAKURA FLOWERS --- */
     .sakura {
       position: fixed;
       top: -10%;
       font-size: 24px;
       pointer-events: none;
       animation: fall 8s linear infinite;
+      z-index: 200;
     }
 
     .sakura:nth-child(1) { left: 10%; animation-duration: 7s; animation-delay: 0s; }
@@ -72,6 +106,7 @@
       margin-bottom: 20px;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
       transition: transform 0.3s ease;
+      scroll-margin-top: 85px;
     }
 
     .card:hover {
@@ -103,6 +138,13 @@
   <div class="sakura">🌸</div>
   <div class="sakura">🌸</div>
 
+  <nav>
+    <a href="#what">What is Matcha?</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#grades">Grades</a>
+    <a href="#make">How to Make</a>
+  </nav>
+
   <header>
     <div class="cup">🍵</div>
     <h1>Matcha &amp; Sakura</h1>
@@ -110,23 +152,23 @@
   </header>
 
   <main class="container">
-    <div class="card">
+    <div id="what" class="card">
       <h2>🍃 What is Matcha?</h2>
       <p>Matcha is finely ground green tea powder from Japan. Because you whisk the whole leaf into water or milk, you get 100% of its bright color and nutrients!</p>
     </div>
 
-    <div class="card">
+    <div id="benefits" class="card">
       <h2>💖 Health Benefits</h2>
       <p>Packed with antioxidants and L-Theanine, matcha gives you smooth, focused energy for hours without the coffee jitters.</p>
     </div>
 
-    <div class="card">
+    <div id="grades" class="card">
       <h2>✨ Matcha Grades</h2>
       <p><strong>Ceremonial Grade:</strong> Bright green and sweet, best with just warm water.<br>
       <strong>Culinary Grade:</strong> Stronger flavor, great for lattes and baking.</p>
     </div>
 
-    <div class="card">
+    <div id="make" class="card">
       <h2>🎋 How to Make It</h2>
       <p>1. Sift 1 tsp of matcha into a cup.<br>
       2. Add a splash of warm (not boiling) water.<br>
@@ -137,64 +179,6 @@
   <footer>
     Made with 🍵 Matcha &amp; 🌸 Sakura
   </footer>
- <nav>
-    <a href="#what">What is Matcha?</a>
-    <a href="#benefits">Benefits</a>
-    <a href="#grades">Grades</a>
-    <a href="#make">How to Make</a>
-  </nav>
 
-      /* --- SMOOTH SCROLLING --- */
-    html {
-      scroll-behavior: smooth;
-    }
-
-    /* --- SIMPLE NAV BAR --- */
-    nav {
-      background: #ffffff;
-      border-bottom: 3px solid #ffb7c5;
-      padding: 15px 10px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #2f4f2f;
-      font-weight: bold;
-      margin: 0 8px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      display: inline-block;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      background: #ffb7c5;
-      color: #ffffff;
-      transform: translateY(-3px);
-    }
-  <div id="what" class="card">
-      <h2>🍃 What is Matcha?</h2>
-      ...
-    </div>
-
-    <div id="benefits" class="card">
-      <h2>💖 Health Benefits</h2>
-      ...
-    </div>
-
-    <div id="grades" class="card">
-      <h2>✨ Matcha Grades</h2>
-      ...
-    </div>
-
-    <div id="make" class="card">
-      <h2>🎋 How to Make It</h2>
-      ...
-    </div>
 </body>
 </html>
-
-
