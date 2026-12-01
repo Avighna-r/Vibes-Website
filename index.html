@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matcha & Sakura | Aesthetic Tea Guide</title>
+  <!-- Google Fonts for a bubbly, clean, aesthetic typography -->
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    /* --- COLOR PALETTE & VARIABLES --- */
+    :root {
+      --matcha-dark: #385723;
+      --matcha-main: #74a12e;
+      --matcha-light: #a3c965;
+      --matcha-cream: #f4f9ed;
+      --sakura-pink: #ffb7c5;
+      --sakura-soft: #ffe6eb;
+      --sakura-deep: #e87a90;
+      --white: #ffffff;
+    }
+
+    /* --- GLOBAL RESET & SMOOTH SCROLL --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, var(--matcha-cream) 0%, var(--sakura-soft) 100%);
+      color: var(--matcha-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- FALLING SAKURA PETALS ANIMATION (PURE CSS) --- */
+    .sakura-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Lets users click right through the petals */
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      background: linear-gradient(120deg, var(--sakura-pink), #ffd6e0);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.85;
+      box-shadow: 0 2px 5px rgba(232, 122, 144, 0.2);
+      animation: fall linear infinite, sway ease-in-out infinite;
+    }
+
+    /* Individual Petal Sizes, Positions, and Speeds */
+    .petal:nth-child(1)  { left: 5%;  width: 16px; height: 16px; animation-duration: 9s, 3s;  animation-delay: 0s; }
+    .petal:nth-child(2)  { left: 15%; width: 22px; height: 22px; animation-duration: 12s, 4s; animation-delay: 2s; }
+    .petal:nth-child(3)  { left: 25%; width: 14px; height: 14px; animation-duration: 8s, 2.5s; animation-delay: 4s; }
+    .petal:nth-child(4)  { left: 35%; width: 20px; height: 20px; animation-duration: 11s, 3.5s; animation-delay: 1s; }
+    .petal:nth-child(5)  { left: 45%; width: 18px; height: 18px; animation-duration: 10s, 3s; animation-delay: 5s; }
+    .petal:nth-child(6)  { left: 55%; width: 24px; height: 24px; animation-duration: 13s, 4.5s; animation-delay: 0.5s; }
+    .petal:nth-child(7)  { left: 65%; width: 15px; height: 15px; animation-duration: 9s, 2.8s; animation-delay: 3s; }
+    .petal:nth-child(8)  { left: 75%; width: 21px; height: 21px; animation-duration: 11.5s, 3.8s; animation-delay: 6s; }
+    .petal:nth-child(9)  { left: 85%; width: 17px; height: 17px; animation-duration: 8.5s, 3.2s; animation-delay: 1.5s; }
+    .petal:nth-child(10) { left: 92%; width: 20px; height: 20px; animation-duration: 10.5s, 4s; animation-delay: 4.5s; }
+    .petal:nth-child(11) { left: 10%; width: 19px; height: 19px; animation-duration: 12.5s, 3.5s; animation-delay: 7s; }
+    .petal:nth-child(12) { left: 80%; width: 14px; height: 14px; animation-duration: 9.5s, 2.5s; animation-delay: 2.5s; }
+
+    @keyframes fall {
+      0%   { top: -10%; opacity: 0; }
+      10%  { opacity: 0.9; }
+      90%  { opacity: 0.9; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      50%      { transform: translateX(45px) rotate(180deg); }
+    }
+
+    /* --- STICKY NAVIGATION BAR --- */
+    nav {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      max-width: 850px;
+      margin: 15px auto;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 12px 25px;
+      border-radius: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(116, 161, 46, 0.15);
+      border: 2px solid var(--sakura-pink);
+    }
+
+    .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--matcha-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--matcha-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .nav-links a:hover {
+      background-color: var(--sakura-pink);
+      color: var(--white);
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    /* --- HERO SECTION --- */
+    header {
+      max-width: 1000px;
+      margin: 40px auto 60px;
+      padding: 40px 20px;
+      text-align: center;
+      animation: popIn 0.9s ease-out;
+    }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: translateY(30px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--sakura-pink);
+      color: var(--matcha-dark);
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      color: var(--matcha-dark);
+      line-height: 1.15;
+      margin-bottom: 15px;
+    }
+
+    header h1 span {
+      color: var(--matcha-main);
+      text-shadow: 2px 2px 0px var(--sakura-pink);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-weight: 600;
+    }
+
+    /* --- CSS ANIMATED MATCHA BOWL ILLUSTRATION --- */
+    .matcha-bowl-wrapper {
+      position: relative;
+      width: 160px;
+      height: 130px;
+      margin: 20px auto 35px;
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    .steam {
+      position: absolute;
+      top: -25px;
+      width: 12px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      filter: blur(3px);
+      animation: rise 2.5s infinite ease-in-out;
+    }
+    .steam:nth-child(1) { left: 45px; animation-delay: 0s; }
+    .steam:nth-child(2) { left: 75px; animation-delay: 0.8s; }
+    .steam:nth-child(3) { left: 105px; animation-delay: 1.6s; }
+
+    @keyframes rise {
+      0%   { opacity: 0; transform: translateY(10px) scaleX(1); }
+      50%  { opacity: 0.9; transform: translateY(-10px) scaleX(1.3); }
+      100% { opacity: 0; transform: translateY(-28px) scaleX(0.8); }
+    }
+
+    .bowl {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      width: 140px;
+      height: 80px;
+      background: var(--sakura-pink);
+      border-radius: 10px 10px 70px 70px;
+      border: 4px solid var(--white);
+      box-shadow: 0 12px 20px rgba(232, 122, 144, 0.35);
+      overflow: hidden;
+    }
+
+    .tea-liquid {
+      width: 100%;
+      height: 22px;
+      background: var(--matcha-main);
+      border-bottom: 4px solid var(--matcha-light);
+    }
+
+    .bowl-base {
+      position: absolute;
+      bottom: 2px;
+      left: 50px;
+      width: 60px;
+      height: 12px;
+      background: var(--sakura-deep);
+      border-radius: 0 0 10px 10px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--matcha-main);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      box-shadow: 0 6px 0 var(--matcha-dark);
+      transition: all 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--sakura-deep);
+      box-shadow: 0 6px 0 #a8485b;
+      transform: translateY(-3px);
+    }
+
+    .cta-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--matcha-dark);
+    }
+
+    /* --- MAIN CONTENT CONTAINER --- */
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    section {
+      margin-bottom: 70px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      color: var(--matcha-dark);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      margin-bottom: 35px;
+      color: #5b7a42;
+      font-weight: 600;
+    }
+
+    /* --- CARD GRIDS & BOUNCY HOVER ANIMATIONS --- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 28px;
+      border: 3px solid var(--matcha-light);
+      box-shadow: 0 10px 25px rgba(116, 161, 46, 0.12);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) rotate(1deg);
+      border-color: var(--sakura-pink);
+    }
+
+    .card:nth-child(even):hover {
+      transform: translateY(-10px) rotate(-1deg);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      display: inline-block;
+      margin-bottom: 12px;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.25) rotate(12deg);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: var(--matcha-main);
+    }
+
+    /* --- MATCHA GRADES COMPARISON --- */
+    .grade-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 700;
+
+      margin-bottom: 10px;
+background: var(--sakura-soft);
+color: var(--sakura-deep);
+}
+/* --- HOW TO WHISK STEPS --- */
+.steps-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 20px;
+}
+.step-box {
+background: linear-gradient(180deg, var(--white) 0%, var(--sakura-soft) 100%);
+border-radius: 24px;
+padding: 24px;
+text-align: center;
+border: 2px dashed var(--sakura-deep);
+transition: transform 0.3s ease;
+}
+.step-box:hover {
+transform: scale(1.05);
+}
+.step-number {
+width: 42px;
+height: 42px;
+background: var(--matcha-main);
+color: var(--white);
+font-family: 'Fredoka', sans-serif;
+font-size: 1.3rem;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 12px;
+box-shadow: 0 4px 10px rgba(116, 161, 46, 0.3);
+}
+/* --- FUN RECIPES BANNER --- */
+.recipe-card {
+background: var(--matcha-dark);
+color: var(--white);
+border-radius: 30px;
+padding: 30px;
+border: 4px solid var(--sakura-pink);
+transition: transform 0.3s ease;
+}
+.recipe-card:hover {
+transform: translateY(-8px);
+}
+.recipe-card h3 {
+color: var(--sakura-pink);
+font-size: 1.5rem;
+margin-bottom: 8px;
+}
+.recipe-tag {
+background: var(--matcha-main);
+color: var(--white);
+padding: 4px 12px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 700;
+display: inline-block;
+margin-bottom: 12px;
+}
+/* --- FOOTER --- */
+footer {
+text-align: center;
+padding: 35px 20px;
+background: var(--white);
+border-top: 4px solid var(--sakura-pink);
+font-weight: 700;
+color: var(--matcha-dark);
+}
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 650px) {
+header h1 { font-size: 2.5rem; }
+nav { flex-direction: column; gap: 10px; border-radius: 25px; }
+}
+
+
+🌸 Matcha Bloom
+
+What is Matcha?
+Benefits
+Grades
+How to Whisk
+Recipes
+
+✨ 100% Pure Green Tea Magic ✨
+Sip the Magic of Matcha & Sakura
+Discover Japan's vibrant green super-tea! Sweet, earthy, energizing, and endlessly aesthetic.
+Explore Matcha 🍵
+What Exactly is Matcha? 🍃
+Unlike regular steeped tea, you drink the whole shade-grown tea leaf!
+🌥️
+Shade-Grown Leaves
+Tea bushes are covered from sunlight for 3–4 weeks before harvest. This boosts chlorophyll for that bright neon-green color!
+🪨
+Stone-Ground Powder
+Steamed and dried leaves (called Tencha) are slowly ground by granite stone wheels into a silky, ultra-fine powder.
+🍯
+Sweet Umami Taste
+Good matcha isn't bitter! It has a rich, creamy, slightly sweet flavor known as umami with fresh grassy notes.
+Why Your Body Loves It 💖
+Packed with antioxidants and calm energy that keeps you glowing all day.
+🧘‍♀️
+Calm Alertness
+Matcha pairs caffeine with L-Theanine, an amino acid that gives you 4–6 hours of smooth focus without coffee jitters.
+🛡️
+Super Antioxidants
+One cup contains up to 10x more antioxidants (EGCG) than regular brewed green tea to support glowing skin and immunity.
+⚡
+Natural Boost
+Supports gentle metabolism and mental clarity, making it the ultimate pre-study or morning ritual drink.
+Know Your Matcha Grades 🌸
+Not all green powders are the same—pick the right match for your cup!
+Highest Quality
+Ceremonial Grade
+Made from the youngest top tea leaves. Vibrant electric green, naturally sweet, and best enjoyed whisked with just warm water.
+Everyday Favorite
+Latte / Premium Grade
+Slightly bolder flavor that shines right through oat milk, almond milk, or sweet sakura syrups without losing its green color.
+For Baking & Sweets
+Culinary Grade
+Stronger, earthier tea flavor built to stand up to sugar, butter, and flour in cookies, cakes, and ice cream.
+Whisk Like a Pro in 4 Steps 🎋
+No clumps allowed! Follow this quick ritual for a frothy micro-foam top.
+1
+Sift 1–2 tsp
+Sift your matcha powder into a bowl to break up tiny static clumps.
+2
+Add Warm Water
+Pour 2 oz of warm water (around 175°F / 80°C—never boiling!).
+3
+Zig-Zag Whisk
+Use a bamboo whisk (Chasen) in a fast "W" or "M" motion for 20 seconds.
+4
+Sip or Pour!
+Enjoy straight from the bowl or pour over iced milk for a dreamy latte.
+Aesthetic Matcha Creations 🍓
+Fun green-and-pink drinks you can make at home in 5 minutes.
+🌸 Pink + Green Layer
+Sakura Strawberry Latte
+Mash fresh strawberries with honey at the bottom of your glass, add ice and oat milk, and float whisked matcha on top!
+☁️ Sweet & Creamy
+Vanilla Cloud Matcha
+Top an iced matcha latte with cold vanilla sweet cream foam and a sprinkle of edible dried sakura petals.
+🥥 Refreshing Fizz
+Matcha Yuzu Tonic
+Pour freshly whisked matcha over chilled sparkling water, ice, and a splash of sweet citrus yuzu juice.
+Made with 🍵 Matcha & 🌸 Sakura Vibes • Pure HTML & CSS
