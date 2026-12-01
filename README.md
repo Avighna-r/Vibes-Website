@@ -1,1 +1,1 @@
-# Vibes-Website
+My code was originated from an AI template, and I added several animations, including 3 cards that hover and change color when users click it, a navigation bar, a bottom feature with my name, falling Sakura flower animation, and several other CSS components.
